@@ -33,7 +33,9 @@ Normative. Links follow the latest accepted revision on each default branch; no 
 | Nuxt Layer Standard | Normative optional Nuxt integration | [Standard](https://github.com/nuxt-layers/architecture/blob/master/docs/standards/nuxt-layer-standard.md) |
 | Information architecture | Normative common public semantics | [Standard](https://github.com/nuxt-layers/architecture/blob/master/docs/architecture/information.md) |
 | Infrastructure | Normative provider allocation and operational acceptance | [CONTRACT.md](https://github.com/nuxt-layers/infrastructure/blob/master/CONTRACT.md) |
-| Workflow conceptual design | Normative intended procedure evidence (no published compatible root contract) | [Workflow](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/workflow/capability-record.md) |
+| Workflow conceptual design | Normative intended procedure evidence; published target facet in Workflow CONTRACT.md | [Workflow](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/workflow/capability-record.md) |
+| Workflow public contract | Normative scope-bound outcome and qualification | [CONTRACT.md](https://github.com/nuxt-layers/workflow/blob/master/CONTRACT.md) |
+| Observability public contract | Normative selected recorder and instrument contracts | [CONTRACT.md](https://github.com/nuxt-layers/observability/blob/master/CONTRACT.md) |
 | Observability conceptual design | Normative intended signal intake | [Observability](https://github.com/nuxt-layers/architecture/blob/master/docs/services/observability/services-record.md) |
 | iam-integration public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/master/CONTRACT.md) |
 | clock public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/clock/blob/master/CONTRACT.md) |
@@ -49,20 +51,20 @@ Normative. Links follow the latest accepted revision on each default branch; no 
 | legal-compliance public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/legal-compliance/blob/master/CONTRACT.md) |
 | reporting public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/master/CONTRACT.md) |
 | booking public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/booking/blob/master/CONTRACT.md) |
-| Native metadata export clarification | Proposed architecture refinement; not yet accepted | [Architecture PR #210](https://github.com/nuxt-layers/architecture/pull/210) |
+| Native metadata export clarification | Adopted architectural refinement; merged | [Architecture PR #210](https://github.com/nuxt-layers/architecture/pull/210) |
 
-## Coordinated target contract proposals (publication and owner adoption pending)
+## Coordinated contract publication and reconciliation
 
-| Owner | Authoritative source |
-|---|---|
-| Architecture | [PR #210](https://github.com/nuxt-layers/architecture/pull/210): owner-approved metadata export and mandatory hold/admission reconciliation |
-| IAM Integration | [PR #33](https://github.com/nuxt-layers/iam-integration/pull/33): scoped caller and decision |
-| Workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1): Policy outcome and qualification |
-| Privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2): custodian dispatch |
-| Legal Compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3): custody and disposition admission |
-| Booking | [PR #3](https://github.com/nuxt-layers/booking/pull/3): full versioned definitions and evaluation |
-| Observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1): registered recorder and signals |
-| Theme Manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50): presentation-only semantic theme |
-| UI | [PR #14](https://github.com/nuxt-layers/ui/pull/14): documented component compatibility |
+| Owner | Authoritative source | Publication |
+|---|---|---|
+| Architecture | [PR #210](https://github.com/nuxt-layers/architecture/pull/210): owner-approved metadata export and mandatory hold/admission reconciliation | Merged; default-branch target contract/design |
+| IAM Integration | [PR #33](https://github.com/nuxt-layers/iam-integration/pull/33): scoped caller and decision | Merged; default-branch target contract/design |
+| Workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1): Policy outcome and qualification | Merged; default-branch target contract/design |
+| Privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2): custodian dispatch | Merged; default-branch target contract/design |
+| Legal Compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3): custody and disposition admission | Merged; default-branch target contract/design |
+| Booking | [PR #3](https://github.com/nuxt-layers/booking/pull/3): full versioned definitions and evaluation | Merged; default-branch target contract/design |
+| Observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1): registered recorder and signals | Merged; default-branch target contract/design |
+| Theme Manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50): presentation-only semantic theme | Published SemanticPresentationTheme v1 on master; PR #50 clarification open, quality check required |
+| UI | [PR #14](https://github.com/nuxt-layers/ui/pull/14): documented component compatibility | Merged; default-branch target contract/design |
 
-These proposals define target bindings; acceptance, publication and deployment are distinct. Default-branch manifest compatibility stays null/unpublished where the compatible owner facet has not been adopted. No unpublished version is treated as accepted operational compatibility.
+All Policy-required interfaces are published at compatibility 1; target-only contracts do not establish release, implementation acceptance or operational qualification. The Theme Manager clarification does not alter the published v1 presentation interface Policy consumes. No unpublished version is treated as accepted operational compatibility. Architecture PR #208 (Observability) and #216 (Privacy) are merged; the dependent target contracts are published.

@@ -30,8 +30,7 @@
   "requires": [
     {
       "capability": "IamIntegration",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": false,
       "interfaces": [
         "caller-resolution",
@@ -105,8 +104,7 @@
     },
     {
       "capability": "Observability",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "signal-intake"
@@ -115,8 +113,7 @@
     },
     {
       "capability": "ThemeManager",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "effective-theme"
@@ -125,8 +122,7 @@
     },
     {
       "capability": "UI",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "component-library"
@@ -135,8 +131,7 @@
     },
     {
       "capability": "Workflow",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "approval-outcome"
@@ -154,8 +149,7 @@
     },
     {
       "capability": "LegalCompliance",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "hold-instruction"
