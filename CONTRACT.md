@@ -119,7 +119,7 @@ The HTTP adapter exposes the same validation, permissions, preconditions and out
 | evaluatePolicy | POST /evaluate | policy:evaluate | definitionId, exact scope, typed facts and domain operation reference → transient result, reason keys and required procedure conditions. |
 | activatePolicy | POST /policies/{policyId}/activate | policy:activate | commandId, expectedRevision, candidate revision and any required qualified Workflow case/completion reference → activated revision or truthful refused/pending result. |
 | withdrawPolicy | POST /policies/{policyId}/withdraw | policy:withdraw | commandId, expectedRevision, reason and any required qualified Workflow case/completion reference → committed withdrawal and effective boundary. |
-| exportPolicy | GET /policies/{policyId}/export | policy:export | policyId, revision selection and scope → bounded versioned JSON bundle. |
+| exportPolicy | GET /policies/{policyId}/export | policy:export | policyId, revision selection and scope → bounded versioned JSON bundle by default, or explicit metadata CSV/JSON projection (§11). |
 | importPolicy | POST /imports | policy:import | commandId, bundle, new authorised owner scope and reason → validated inactive draft references. |
 | reconcilePendingEvidence | POST /evidence/reconcile | policy.evidence:reconcile | bounded event IDs or permitted scope → delivery/receipt status; never fabricates evidence or repeats a distinct mutation. |
 | applyCustodialInstruction | POST /custodial-instructions | policy.custodian:manage | source-authenticated instruction ID, exact scoped subject/resource, action, retention/hold basis and issuer evidence → applied, restricted, refused or unknown disposition. |
