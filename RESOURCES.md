@@ -50,3 +50,19 @@ Normative. Links follow the latest accepted revision on each default branch; no 
 | reporting public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/master/CONTRACT.md) |
 | booking public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/booking/blob/master/CONTRACT.md) |
 | Native metadata export clarification | Proposed architecture refinement; not yet accepted | [Architecture PR #210](https://github.com/nuxt-layers/architecture/pull/210) |
+
+## Coordinated target contract proposals (publication and owner adoption pending)
+
+| Owner | Authoritative source |
+|---|---|
+| Architecture | [PR #210](https://github.com/nuxt-layers/architecture/pull/210): owner-approved metadata export and mandatory hold/admission reconciliation |
+| IAM Integration | [PR #33](https://github.com/nuxt-layers/iam-integration/pull/33): scoped caller and decision |
+| Workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1): Policy outcome and qualification |
+| Privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2): custodian dispatch |
+| Legal Compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3): custody and disposition admission |
+| Booking | [PR #3](https://github.com/nuxt-layers/booking/pull/3): full versioned definitions and evaluation |
+| Observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1): registered recorder and signals |
+| Theme Manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50): presentation-only semantic theme |
+| UI | [PR #14](https://github.com/nuxt-layers/ui/pull/14): documented component compatibility |
+
+These proposals define target bindings; acceptance, publication and deployment are distinct. Default-branch manifest compatibility stays null/unpublished where the compatible owner facet has not been adopted. No unpublished version is treated as accepted operational compatibility.

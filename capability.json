@@ -63,10 +63,9 @@
       "optional": false,
       "interfaces": [
         "content-digests",
-        "cryptographic-profiles",
-        "digital-signatures"
+        "cryptographic-profiles"
       ],
-      "purpose": "Canonical immutable revision commitments and operation binding. Eligible profiles for revision commitments and evidence. Verify independently authenticated signed evidence only where the selected profile requires it."
+      "purpose": "Canonical immutable revision commitments and operation binding; eligible profiles."
     },
     {
       "capability": "Audit",
@@ -143,6 +142,25 @@
         "approval-outcome"
       ],
       "purpose": "Current operation-bound qualified completion for Policy's own governed changes via host-bound read-only port."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "digital-signatures"
+      ],
+      "purpose": "Selected signed evidence profiles only; refuse when required qualification is absent."
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "hold-instruction"
+      ],
+      "purpose": "Required only for irreversible archive or erasure and retention disposal; scoped disposition reservation and admitted fence."
     }
   ],
   "publicExports": [
@@ -225,6 +243,11 @@
       "port": "verifyCustodialIssuer",
       "optional": false,
       "purpose": "Qualified independently authenticated custodial instructions."
+    },
+    {
+      "port": "dispositionGuard",
+      "optional": true,
+      "purpose": "Required before irreversible disposal; independently bound hold/admission/receipt."
     }
   ],
   "integration": {
