@@ -604,10 +604,10 @@ The existing Booking consumer contract identifies the required policy-definition
 
 ### Open design and provider issues
 
-- Native interrogation: JSON portability preserves the complete versioned nested rule, binding and definition representation. CSV is not a lossless representation of executable rule bundles and is not offered for import/export of rule content. The capability standard separately requires native CSV export of eligible owned-data projections; the approved Policy design does not declare a metadata/report CSV operation or its fields/authority. The architecture owner must approve the narrow metadata CSV extension (independent policy:export and policy.metadata:view, no rules or facts) or explicitly approve the exception. No new operation is asserted here.
+- Native interrogation: the architecture refinement proposal identified in RESOURCES.md defines a narrow, backward-compatible metadata export extension to existing exportPolicy. The extension below is conditional on owner acceptance; existing unqualified export calls still receive the JSON portability bundle. No CSV rule-content representation or import is added.
 - The existing narrower Booking target is kept, not silently reinterpreted. The full definition uses semantic versions and exact decimals rather than unqualified numeric values. Compatible adapter admission is contingent on exact owner-approved definition mapping.
 - Clock time assurance, IAM non-tenant resources, optional Workflow qualification, Observability intake and source-authenticated custodial instruction mapping remain external owner acceptance gates. No independent host may treat a substitute as a production provider.
-- No provider repository or approved architecture is modified by this target proposal. Architecture owner must resolve the above material contract/design differences before claiming full readiness. Existing provider and consumer interfaces remain intact.
+- No provider repository or accepted architecture is changed by this target proposal. The separate architecture PR proposes the native metadata clarification; the owner must resolve remaining material contract/design differences before claiming full readiness. Existing provider and consumer interfaces remain intact.
 
 ## 10. Preserved Booking-facing target facet
 
@@ -650,3 +650,25 @@ interface BookingPolicyFacet {
 ```
 
 Registration is trusted composition only with policy.definition:register. Evaluation requires policy:evaluate and authorised disclosure of every input; facts validated against declared version, types, bounds and purpose. Policy is sole authority for resolution and governed procedure applicability, not IAM permission or Booking-specific enforcement. Resolved applicable outcome must match definition, current digest/revisions and exact operation and validity; positively qualified no applicable policy is distinct from unavailable. Booking supplies own facts and enforces constraints; a procedure reference requires independently current Workflow proof, never local approval. No retained evaluation fact values or domain mutation. Verify missing facts, bad schema, conflicting scope, supersession, expiry and required procedures.
+
+## 11. Proposed native metadata export extension — pending architecture acceptance
+
+The existing `exportPolicy(c, input)` method and GET route retain their original behaviour and exact default response. The following overload is additive, not a substitute rule export or new operation. Enable it only once the *Native metadata export clarification* is accepted. Existing consumers are not required to specify a format.
+
+~~~ts
+export type MetadataExportRow = {
+  policyId:Uuid; revisionId:Uuid; definitionId:Id; definitionVersion:Version;
+  state:RevisionState; revisionNumber:number; scopeKind:ScopeKind; scopeId:Id;
+  effectiveFrom:Instant; effectiveUntil?:Instant; reviewDueAt?:Instant
+}
+export type MetadataExportInput = PolicyKey & {revisions:readonly Uuid[];
+  projection:'metadata'; format:'csv'|'json'}
+export type MetadataExport = Observation & {schemaVersion:1;scope:Scope;
+  policyId:Uuid;revisions:readonly Uuid[];complete:true;rowCount:number} &
+  ({format:'csv';csv:string}|{format:'json';rows:readonly MetadataExportRow[]})
+// Add to PolicyService<C>:
+exportPolicy(c:C,input:MetadataExportInput):Promise<Result<MetadataExport>>
+~~~
+
+The legacy bundle overload remains unchanged. Require policy:export and policy.metadata:view, plus policy.history:view for historical revisions, and field-level disclosure authority. Refuse when scope, any selected revision, retention or qualified restriction does not permit the requested complete projection. No arbitrary query, rule, evaluation fact, evidence detail or issuer data. Sort by revisionNumber then revisionId. All selected rows are from a single authorised observation; if currentness cannot be established refuse. Selection is 1–100 unique revision IDs; canonical UTF-8 complete response at most 1 MiB, never truncate. The CSV string uses the exact MetadataExportRow field order shown (fixed header), commas, CRLF, quoted values with doubled internal quotes, absent optionals empty. Prefix cells whose first non-space character is =, +, -, @ or a control character with a single apostrophe; prevent spreadsheet formula execution. JSON keeps original authorised typed metadata. CSV and JSON metadata exports are not importable. Audit release intent must be accepted before disclosure, with bounded non-sensitive metadata and source export identity. HTTP query uses the documented projection and format string selectors, exact same permission checks and JSON result envelope containing CSV or JSON as selected; content no-store, authenticated attachment. Expose the metadata format selection within the existing authorised portability journey. Substitutes reproduce permission denial, invalid selection, scope mismatch, unsafe text escaping, size limits, Audit unavailability, and no weakening of the legacy bundle.
+

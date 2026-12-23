@@ -49,3 +49,4 @@ Normative. Links follow the latest accepted revision on each default branch; no 
 | legal-compliance public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/legal-compliance/blob/master/CONTRACT.md) |
 | reporting public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/master/CONTRACT.md) |
 | booking public contract | Provider/consumer reconciliation; status in CONTRACT.md | [CONTRACT.md](https://github.com/nuxt-layers/booking/blob/master/CONTRACT.md) |
+| Native metadata export clarification | Proposed architecture refinement; not yet accepted | [Architecture PR #210](https://github.com/nuxt-layers/architecture/pull/210) |
