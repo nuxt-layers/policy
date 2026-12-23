@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "artefact": "policy",
+  "requirements": [
+    {
+      "id": "owner-postgresql",
+      "kind": "postgresql",
+      "port": "pool",
+      "contract": "CONTRACT.md",
+      "compatibility": "Application PostgreSQL 18; owner-scoped runtime and separate migration allocation; transaction, isolation, durable outbox and restore/reconciliation support.",
+      "optional": false,
+      "failureBehavior": "Refuse storage-dependent operations and readiness; preserve known committed outcomes, reconcile uncertain commands on recovery."
+    }
+  ]
+}
