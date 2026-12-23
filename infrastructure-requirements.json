@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "artefact": "policy",
+  "requirements": [
+    {
+      "id": "owner-postgresql",
+      "kind": "postgresql",
+      "port": "pool",
+      "contract": "CONTRACT.md",
+      "compatibility": "Application PostgreSQL 18; owner-scoped runtime and separate migration allocation; transaction, isolation, durable outbox and restore/reconciliation support.",
+      "optional": false,
+      "failureBehavior": "Refuse storage-dependent operations and readiness; preserve known committed outcomes, reconcile uncertain commands on recovery."
+    },
+    {
+      "id": "utc-assurance",
+      "kind": "utc-assurance",
+      "port": "currentTime",
+      "contract": "CONTRACT.md",
+      "compatibility": "Qualified installation-specific read-only UTC assurance under the approved Infrastructure catalogue, combined with Clock current time; current authenticated source, actual policy revision, assured quality, expiry and current scope.",
+      "optional": false,
+      "failureBehavior": "Refuse time-dependent evaluation, governed mutations, disposition and scheduled work; preserve known committed outcomes and reconcile uncertain work."
+    }
+  ]
+}

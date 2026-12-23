@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/policy",
+  "version": "0.0.0",
+  "classification": "foundation",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "Policy",
+      "contractVersion": "1",
+      "interfaces": [
+        "policy-definition-intake",
+        "policy-management",
+        "policy-evaluation",
+        "policy-http-api",
+        "policy-events",
+        "policy-errors",
+        "policy-portability",
+        "policy-report-source",
+        "policy-privacy-custodian",
+        "policy-presentation",
+        "help-resources",
+        "internationalisation-resources",
+        "policy-readiness",
+        "policy-maintenance",
+        "policy-representation"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "IamIntegration",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "caller-resolution",
+        "access-decision-port"
+      ],
+      "purpose": "Trusted caller, standing and assurance for every protected operation. Current resource- and scope-specific authority."
+    },
+    {
+      "capability": "Clock",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "current-time"
+      ],
+      "purpose": "Qualified current time for policy effectiveness and expiry."
+    },
+    {
+      "capability": "UuidGenerator",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Stable owned policy, revision, command and event identities."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "content-digests",
+        "cryptographic-profiles"
+      ],
+      "purpose": "Canonical immutable revision commitments and operation binding; eligible profiles."
+    },
+    {
+      "capability": "Audit",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "evidence-intake"
+      ],
+      "purpose": "Independent custody for accountable policy changes and privileged simulations or exports."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Safe public projection of the Policy error catalogue."
+    },
+    {
+      "capability": "MessageQueue",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "message-handoff"
+      ],
+      "purpose": "Provider-neutral handoff for selected Policy event delivery."
+    },
+    {
+      "capability": "Logging",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "diagnostic-intake"
+      ],
+      "purpose": "Optional redacted operational diagnostics."
+    },
+    {
+      "capability": "Observability",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "signal-intake"
+      ],
+      "purpose": "Optional redacted operational signals."
+    },
+    {
+      "capability": "ThemeManager",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Required only when the optional Policy workspace is composed."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Required only when the optional Policy workspace is composed."
+    },
+    {
+      "capability": "Workflow",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "approval-outcome"
+      ],
+      "purpose": "Current operation-bound qualified completion for Policy's own governed changes via host-bound read-only port."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "digital-signatures"
+      ],
+      "purpose": "Selected signed evidence profiles only; refuse when required qualification is absent."
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "hold-instruction"
+      ],
+      "purpose": "Required only for irreversible archive or erasure and retention disposal; scoped disposition reservation and admitted fence."
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./nuxt",
+    "./presentation"
+  ],
+  "ports": [
+    {
+      "port": "pool",
+      "optional": false,
+      "purpose": "Owner-scoped application PostgreSQL runtime pool."
+    },
+    {
+      "port": "currentTime",
+      "optional": false,
+      "purpose": "Qualified Clock and Infrastructure time."
+    },
+    {
+      "port": "workflowOutcome",
+      "optional": true,
+      "purpose": "Independent qualification for procedure-gated amendments."
+    },
+    {
+      "port": "verifySignature",
+      "optional": true,
+      "purpose": "Only selected qualified signature profiles."
+    },
+    {
+      "port": "handoff",
+      "optional": true,
+      "purpose": "Committed event distribution."
+    },
+    {
+      "port": "diagnostic",
+      "optional": true,
+      "purpose": "Redacted diagnostic intake."
+    },
+    {
+      "port": "signal",
+      "optional": true,
+      "purpose": "Redacted telemetry."
+    },
+    {
+      "port": "resolveCaller",
+      "optional": false,
+      "purpose": "Trusted scoped IAM caller."
+    },
+    {
+      "port": "decide",
+      "optional": false,
+      "purpose": "Current scoped access decision."
+    },
+    {
+      "port": "generateUuid",
+      "optional": false,
+      "purpose": "Canonical owned identities."
+    },
+    {
+      "port": "digest",
+      "optional": false,
+      "purpose": "Eligible immutable commitment."
+    },
+    {
+      "port": "verifyDigest",
+      "optional": false,
+      "purpose": "Current digest verification."
+    },
+    {
+      "port": "audit",
+      "optional": false,
+      "purpose": "Independent evidence custody."
+    },
+    {
+      "port": "normaliseError",
+      "optional": false,
+      "purpose": "Safe error projection."
+    },
+    {
+      "port": "verifyCustodialIssuer",
+      "optional": false,
+      "purpose": "Qualified independently authenticated custodial instructions."
+    },
+    {
+      "port": "dispositionGuard",
+      "optional": true,
+      "purpose": "Required before irreversible disposal; independently bound hold/admission/receipt."
+    }
+  ],
+  "integration": {
+    "nuxt": "@nuxt-layers/policy/nuxt",
+    "presentation": "@nuxt-layers/policy/presentation",
+    "composition": "composePolicy"
+  }
+}
