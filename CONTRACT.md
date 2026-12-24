@@ -740,3 +740,37 @@ Refuse the affected new allocation or admission using the owner's existing failu
 ## Content Security procedure applicability binding (compatibility 1, additive target)
 
 Content Security supplies its registered versioned PolicyDefinition for governed technical actions; uses the existing evaluatePolicy(c, EvaluationInput), qualifyEvaluation(c, { ...EvaluationInput, prior, binding }) with current lawful facts and exact OperationBinding (actual source, operation/key, subject revision, canonical sha256-v1 proposal digest). Scope uses the actual installation, tenant/organisation/group/account relationship or genuinely installation-owned operation; no synthetic owner. Only complete resolved result and current revision/validUntil covering exact effect may qualify; the requiredProcedures and named outcomes are the declared inputs to source procedure enforcement. Unknown applicability or partial/conflicting/stale revisions refuse affected effect, never omit requirements. The source declares facts and owner policy conditions; Policy owns evaluation, not detection, procedure completion or access. Workflow case admission and read-only qualification use the same operation and route references, source validates completion separately. Current non-applicability is valid only where governing definition and independently qualified facts establish it; no absent Policy response waives approval. No new provider operation or reverse runtime dependency.
+
+
+## Process source cooperation facet (target compatibility 1)
+
+These are additive, server-only, compatibility-1 target projections of this owner's existing public service, not a replacement contract, new runtime dependency on Process, new HTTP route, new permission, alternative owner, or claim of implementation. The source's context and reference types are structural projections; a recipient validates them, does not trust request values or widen scope. The source event identifies the registered workload and current actor/authority independently; authenticate the invoking workload, re-establish current authority, deadline and purpose, validate the exact source, subject, scope, revision and allowed operation using owner-public bindings. Source Scope remains the actual source scope; provider-owned references use their actual context and a separately qualified association to the source; do not fabricate a tenant/group, elevate personal use to installation, or assume scope from identity, a UUID, role, membership or reference. Tenant-wide uses the exact independently verified tenant and authority anchor only; personal uses the permanent group and its actual tenant or null. An optional mode unsupported in the actual scope refuses; mandatory unavailable operations fail closed. Scope, revision, observedAt, validUntil and provenance on verified query results reflect independently qualified current facts; partial, stale, denied or unrepresentable facts do not become confirmed. Safe codes only; no sensitive data or protected existence in refusal. Command UUID is stable, exact input and source fingerprint; same identity and content reconciles original result, conflicting identity refuses, unknown is reconciled before any repeat. Provider implementation owns this projection and native mapping; host only supplies composed owner projection, never access, retry, data or business mappings.
+
+The following projection is supplied by the owner through its composed service, retaining the native target's operations and behaviour.
+
+```ts
+export type ProcessSourceScope =
+  | { installationId: string; kind: 'installation' }
+  | { installationId: string; kind: 'tenant'; tenantId: string }
+  | { installationId: string; kind: 'group'; tenantId: string; groupId: string }
+  | { installationId: string; kind: 'personal'; tenantId: string | null; groupId: string }
+export type ProcessSourceRef = { owner: string; type: string; id: string; scope: ProcessSourceScope; revision?: string }
+export type ProcessBindingCall<E> = { event: E; scope: ProcessSourceScope; purpose: string; correlationId: string; deadline: string; signal?: AbortSignal }
+export type ProcessQualification<T> =
+  | { status: 'verified'; value: T; scope: ProcessSourceScope; source: ProcessSourceRef; revision: string; observedAt: string; validUntil: string }
+  | { status: 'refused' | 'unavailable' | 'unknown'; code: string }
+export type ProcessBindingCommand = { commandId: string; expectedRevision?: string; source: ProcessSourceRef }
+export type ProcessBindingReceipt<T> =
+  | { status: 'committed'; value: T; receipt: ProcessSourceRef; revision: string }
+  | { status: 'pending' | 'unknown'; reconciliation: ProcessSourceRef; code: string }
+  | { status: 'refused'; code: string }
+export type ProcessPolicyFacts = { operation: string; definition: string; category?: string; stage?: string }
+export type ProcessProcedureRequirement = { requirement: ProcessSourceRef; route: ProcessSourceRef; mandatoryStages: readonly string[]; minimumQuorum?: Readonly<Record<string,number>>; distinctApprovers?: number; validUntil?: string }
+export type ProcessPolicyEvaluation = { outcome: 'not-required'|'required'|'unknown'|'conflicting'; policyRevisions: readonly ProcessSourceRef[]; requirements: readonly ProcessProcedureRequirement[] }
+export interface ProcessPolicyFacet<E> {
+  evaluateProcess(c: ProcessBindingCall<E>, i: { definition: 'process.governed-operation'; target: ProcessSourceRef; operationKey: string; digest: string; facts: ProcessPolicyFacts }): Promise<ProcessQualification<ProcessPolicyEvaluation>>
+  qualifyProcess(c: ProcessBindingCall<E>, i: { evaluation: ProcessSourceRef; target: ProcessSourceRef; operationKey: string; digest: string; facts: ProcessPolicyFacts }): Promise<ProcessQualification<ProcessPolicyEvaluation>>
+}
+```
+
+Project evaluatePolicy/qualifyEvaluation using registered source definition process.governed-operation, exact typed facts and immutable OperationBinding. Resolve applicable authorities for actual source scope without flattening personal or group into an unconstrained tenant or installation rule. Complete current policy revisions, exact digest and operation, all named mandatory requirements, selectors and constraints remain bound to native policy requirement refs, no inferred not-required from missing binding; conflicting/unknown or stale refuse. Use original Policy evaluation reference for Workflow admission; Workflow resolves exact native requirements from these refs via source evidence verification, not a shortened route list. No source signature replacement.
