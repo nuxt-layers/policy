@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "policy",
+  "name": "Policy",
+  "description": "Provides scoped, accountable management and deterministic evaluation of versioned governed policy records without owning identity, law, procedures or domain outcomes.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "foundation",
+  "ownership": "domain",
+  "presentation": "optional",
+  "designRecord": "docs/capabilities/policy/capability-record.md",
+  "provides": [
+    {
+      "id": "policy-definition-intake",
+      "type": "port",
+      "description": "Receives immutable, versioned policy definitions as trusted domain-owned composition contributions."
+    },
+    {
+      "id": "policy-management",
+      "type": "service",
+      "description": "Scoped creation, revision, definition discovery, validation, activation, scheduling, withdrawal, cancellation, draft disposition, command receipts and history."
+    },
+    {
+      "id": "policy-evaluation",
+      "type": "service",
+      "description": "Deterministic resolution, evaluation and non-authoritative simulation of governed policy."
+    },
+    {
+      "id": "policy-http-api",
+      "type": "http-api",
+      "description": "Protected HTTP mappings for the typed policy operations."
+    },
+    {
+      "id": "policy-events",
+      "type": "event",
+      "description": "Versioned committed policy lifecycle events from the owner outbox."
+    },
+    {
+      "id": "policy-errors",
+      "type": "errors",
+      "description": "Stable source-owned errors and safe result projection."
+    },
+    {
+      "id": "policy-portability",
+      "type": "service",
+      "description": "Bounded versioned JSON portability and inactive-draft import; independently authorised native CSV and JSON metadata export."
+    },
+    {
+      "id": "policy-report-source",
+      "type": "query",
+      "description": "Authorised scoped management measures without retained evaluation facts."
+    },
+    {
+      "id": "policy-privacy-custodian",
+      "type": "service",
+      "description": "Scoped custody operations for qualified restriction, retention, export, correction and erasure instructions. Preserve qualified holds and enforce the existing fenced admission protocol before irreversible disposal."
+    },
+    {
+      "id": "policy-presentation",
+      "type": "presentation",
+      "description": "Optional authorised full Policy workspace and independently embeddable catalogue, detail, revision editor, comparison, simulation, reporting and operations screens; default routes reuse the screen components."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Native contextual help contribution."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned interface messages."
+    },
+    {
+      "id": "policy-readiness",
+      "type": "query",
+      "description": "Redacted readiness and dependency status."
+    },
+    {
+      "id": "policy-maintenance",
+      "type": "service",
+      "description": "Bounded owner maintenance, receipt reconciliation and retention/disposition handlers."
+    },
+    {
+      "id": "policy-representation",
+      "type": "service",
+      "description": "Authorised immutable representation and current qualification, with side-effect-free deterministic evaluation for independently composed consumers."
+    }
+  ],
+  "requires": [
+    {
+      "id": "iam-integration",
+      "interface": "caller-resolution",
+      "optional": false,
+      "rationale": "Trusted caller, standing and assurance for every protected operation.",
+      "scope": "Protected policy operations"
+    },
+    {
+      "id": "iam-integration",
+      "interface": "access-decision-port",
+      "optional": false,
+      "rationale": "Current resource- and scope-specific authority.",
+      "scope": "Protected policy operations"
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "rationale": "Qualified current time for policy effectiveness and expiry.",
+      "scope": "Live evaluation and timed lifecycle"
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "rationale": "Stable owned policy, revision, command and event identities.",
+      "scope": "Stateful operations"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "rationale": "Canonical immutable revision commitments and operation binding.",
+      "scope": "Revision validation and procedure evidence"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "cryptographic-profiles",
+      "optional": false,
+      "rationale": "Eligible profiles for revision commitments and evidence.",
+      "scope": "Revision validation and procedure evidence"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "digital-signatures",
+      "optional": true,
+      "rationale": "Verify independently authenticated signed evidence only where the selected profile requires it.",
+      "scope": "Selected signed evidence profiles",
+      "absenceMode": "Evidence profiles requiring signatures are unavailable; ordinary qualified outcome verification and digest-based rule evaluation remain available."
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "rationale": "Independent custody for accountable policy changes and privileged simulations or exports.",
+      "scope": "Governed mutations and sensitive administration"
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "rationale": "Safe public projection of the Policy error catalogue.",
+      "scope": "All public operations"
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "absenceMode": "Committed outbox events remain durable and retryable; distributed delivery is unavailable.",
+      "rationale": "Provider-neutral handoff for selected Policy event delivery.",
+      "scope": "Selected event distribution"
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": true,
+      "absenceMode": "The host may omit diagnostic delivery; Policy outcomes and durable evidence are unchanged.",
+      "rationale": "Optional redacted operational diagnostics.",
+      "scope": "Selected diagnostic delivery"
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "absenceMode": "The host may omit telemetry; Policy outcomes and durable evidence are unchanged.",
+      "rationale": "Optional redacted operational signals.",
+      "scope": "Selected telemetry"
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "absenceMode": "Do not expose the reusable workspace without the host's effective theme.",
+      "rationale": "Required only when the optional Policy workspace is composed.",
+      "scope": "Optional presentation"
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "absenceMode": "Do not expose the reusable workspace without the shared UI contract; headless operations remain available.",
+      "rationale": "Required only when the optional Policy workspace is composed.",
+      "scope": "Optional presentation"
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "absenceMode": "Refuse procedure-gated amendments; independent queries and ungated operations continue.",
+      "rationale": "Current operation-bound qualified completion for Policy's own governed changes via host-bound read-only port.",
+      "scope": "Procedure-gated policy amendments"
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "hold-instruction",
+      "optional": true,
+      "scope": "Irreversible archive or erasure and retention disposal",
+      "rationale": "Current fenced preservation/disposition reservation and admission; Policy retains its local custody and receipt.",
+      "absenceMode": "Refuse affected irreversible disposal; independent non-destructive operations continue."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "iam-integration",
+      "type": "interface-consumption",
+      "interface": "caller-resolution",
+      "rationale": "Resolve the trusted caller through the IAM suite."
+    },
+    {
+      "target": "iam-integration",
+      "type": "interface-consumption",
+      "interface": "access-decision-port",
+      "rationale": "Enforce live, scoped authorisation through the IAM suite."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "current-time",
+      "rationale": "Resolve effective intervals against qualified current time."
+    },
+    {
+      "target": "random-signature",
+      "type": "interface-consumption",
+      "interface": "generate-uuid",
+      "rationale": "Generate stable identifiers for owned records and events."
+    },
+    {
+      "target": "cryptographic",
+      "type": "interface-consumption",
+      "interface": "content-digests",
+      "rationale": "Commit immutable revisions and bind procedure evidence."
+    },
+    {
+      "target": "cryptographic",
+      "type": "interface-consumption",
+      "interface": "cryptographic-profiles",
+      "rationale": "Select eligible digest and evidence profiles."
+    },
+    {
+      "target": "cryptographic",
+      "type": "interface-consumption",
+      "interface": "digital-signatures",
+      "rationale": "Verify signed evidence only where a qualified profile requires it."
+    },
+    {
+      "target": "audit",
+      "type": "interface-consumption",
+      "interface": "evidence-intake",
+      "rationale": "Commit accountable evidence independently of Policy state."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "interface-consumption",
+      "interface": "normalise-error",
+      "rationale": "Project source errors safely."
+    },
+    {
+      "target": "message-queue",
+      "type": "interface-consumption",
+      "interface": "message-handoff",
+      "rationale": "Deliver selected committed events through the owner outbox."
+    },
+    {
+      "target": "message-queue",
+      "type": "event-publication",
+      "interface": "policy-events",
+      "rationale": "Publish Policy-owned events for selected distributed delivery."
+    },
+    {
+      "target": "logging",
+      "type": "interface-consumption",
+      "interface": "diagnostic-intake",
+      "rationale": "Deliver optional redacted diagnostics."
+    },
+    {
+      "target": "observability",
+      "type": "interface-consumption",
+      "interface": "signal-intake",
+      "rationale": "Deliver optional redacted operational signals."
+    },
+    {
+      "target": "theme-manager",
+      "type": "interface-consumption",
+      "interface": "effective-theme",
+      "rationale": "Supply the host-selected theme to optional screens."
+    },
+    {
+      "target": "ui",
+      "type": "interface-consumption",
+      "interface": "component-library",
+      "rationale": "Supply reusable accessible UI components to optional screens."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "interface": "procedure-requirement-evidence",
+      "rationale": "Contribute current Policy qualification and transition evidence to Workflow's independently available verification port."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "interface": "report-source",
+      "rationale": "Offer Policy-owned scoped report data through a public contribution."
+    },
+    {
+      "target": "workflow",
+      "type": "interface-consumption",
+      "interface": "approval-outcome",
+      "rationale": "Host-bound read-only outcome qualification, not a package or reciprocal management dependency."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "interface-consumption",
+      "interface": "hold-instruction",
+      "rationale": "Independently available fenced admission; no reciprocal mutation or package dependency."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0002",
+    "ADR-0003",
+    "ADR-0005",
+    "ADR-0006",
+    "ADR-0009",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0017",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": []
+}
